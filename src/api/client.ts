@@ -152,7 +152,10 @@ export async function flushOfflineProgress(): Promise<Progress | null> {
     localStorage.removeItem(storageKey);
     return null;
   }
-  const remote = await getProgress();
+  let remote = await getProgress();
+  if (queued.current_level === 3 && remote.current_level === 1 && queued.achievements.includes('level_one')) {
+    remote = await saveProgress({current_level: 2, score: 0, achievements: ['level_one'], expected_version: remote.version}, false);
+  }
   const merged = mergeProgress(queued, remote);
   const saved = await saveProgress({ ...merged, expected_version: remote.version }, false);
   localStorage.removeItem(storageKey);

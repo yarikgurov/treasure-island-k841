@@ -48,7 +48,12 @@ async function onSave(event: SaveEvent): Promise<void> {
     return;
   }
   try {
-    const current = progress.value || await getProgress();
+    let current = progress.value || await getProgress();
+    // A guest may finish all levels before creating an account.
+    if (event.current_level === 3 && current.current_level === 1 && event.achievements.includes('level_one')) {
+      current = await saveProgress({ current_level: 2, score: 0, achievements: ['level_one'], expected_version: current.version });
+      progress.value = current;
+    }
     progress.value = await saveProgress({ ...event, expected_version: current.version });
     pendingGuestSave = null;
     notify('Прогресс сохранён на сервере');
