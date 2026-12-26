@@ -57,6 +57,10 @@ async function onSave(event: SaveEvent): Promise<void> {
   }
 }
 
+function returnToGame(): void {
+  if (snapshot.state === 'paused') { view.value = 'game'; game?.resume(); }
+  else start(unlockedLevel.value);
+}
 function onReady(handle: GameHandle): void { game = handle; gameReady.value = true; }
 function start(level = 1): void { view.value = 'game'; game?.start(level); }
 function openAuth(mode: 'login' | 'register'): void {
@@ -98,6 +102,7 @@ async function logout(): Promise<void> {
 }
 
 async function showLeaderboard(): Promise<void> {
+  game?.pause();
   view.value = 'leaderboard';
   loadingBoard.value = true;
   try { leaderboard.value = await getLeaderboard(); }
@@ -106,6 +111,7 @@ async function showLeaderboard(): Promise<void> {
 }
 
 async function showProfile(): Promise<void> {
+  game?.pause();
   if (!auth.state.user) { openAuth('login'); return; }
   view.value = 'profile';
   try { await loadUserProgress(); }
@@ -117,6 +123,9 @@ function virtualInput(key: 'left' | 'right' | 'jump', pressed: boolean): void {
 }
 
 onMounted(async () => {
+  window.addEventListener('keydown', (event) => {
+    if (view.value !== 'game' && !authOpen.value) event.stopImmediatePropagation();
+  }, true);
   await auth.initialize();
   try { await loadUserProgress(); } catch { /* guest mode remains available */ }
   window.addEventListener('online', () => { void loadUserProgress().catch(() => undefined); });
@@ -208,7 +217,7 @@ onMounted(async () => {
       </section>
 
       <section v-if="view === 'leaderboard'" class="content-page">
-        <div class="page-heading"><div><span class="eyebrow">ЗАЛ СЛАВЫ</span><h1>Таблица лидеров</h1><p>Лучшие результаты, сохранённые на сервере.</p></div><button class="primary-button compact" @click="start(unlockedLevel)">В игру →</button></div>
+        <div class="page-heading"><div><span class="eyebrow">ЗАЛ СЛАВЫ</span><h1>Таблица лидеров</h1><p>Лучшие результаты, сохранённые на сервере.</p></div><button class="primary-button compact" @click="returnToGame">В игру →</button></div>
         <div class="paper-panel">
           <p v-if="loadingBoard" class="empty-state">Загружаем результаты…</p>
           <div v-else class="table-wrap"><table><thead><tr><th>Место</th><th>Игрок</th><th>Рекорд</th><th>Уровень</th><th>Достижения</th></tr></thead><tbody><tr v-for="entry in leaderboard" :key="entry.username" :class="{ current: entry.username === auth.state.user?.username }"><td><span class="rank">{{ entry.rank }}</span></td><td><strong>{{ entry.username }}</strong><span v-if="entry.username === auth.state.user?.username" class="you-label">ВЫ</span></td><td>{{ entry.best_score.toLocaleString('ru-RU') }}</td><td>{{ entry.current_level }} / 3</td><td>{{ entry.achievements_count }} / 5</td></tr></tbody></table><p v-if="!leaderboard.length" class="empty-state">Пока нет результатов — станьте первым.</p></div>
@@ -216,7 +225,7 @@ onMounted(async () => {
       </section>
 
       <section v-if="view === 'profile' && auth.state.user" class="content-page">
-        <div class="page-heading"><div><span class="eyebrow">ЛИЧНОЕ ДЕЛО</span><h1>{{ auth.state.user.username }}</h1><p>На корабле с {{ new Date(auth.state.user.created_at).toLocaleDateString('ru-RU') }}</p></div><button class="primary-button compact" @click="start(unlockedLevel)">Продолжить →</button></div>
+        <div class="page-heading"><div><span class="eyebrow">ЛИЧНОЕ ДЕЛО</span><h1>{{ auth.state.user.username }}</h1><p>На корабле с {{ new Date(auth.state.user.created_at).toLocaleDateString('ru-RU') }}</p></div><button class="primary-button compact" @click="returnToGame">Продолжить →</button></div>
         <div class="profile-grid">
           <div class="paper-panel stats-panel"><h2>Статистика</h2><div class="big-stat"><span>ЛУЧШИЙ СЧЁТ</span><strong>{{ (progress?.best_score || 0).toLocaleString('ru-RU') }}</strong></div><div class="stat-row"><span>Открыто уровней</span><strong>{{ progress?.current_level || 1 }} / 3</strong></div><div class="stat-row"><span>Версия сохранения</span><strong>#{{ progress?.version || 1 }}</strong></div><div class="stat-row"><span>Последняя синхронизация</span><strong>{{ progress ? new Date(progress.updated_at).toLocaleString('ru-RU') : '—' }}</strong></div></div>
           <div class="paper-panel"><h2>Достижения <small>{{ progress?.achievements.length || 0 }} / 5</small></h2><div class="achievements"><div v-for="(item, key) in achievementLabels" :key="key" class="achievement" :class="{ locked: !progress?.achievements.includes(key) }"><span>{{ item.icon }}</span><div><strong>{{ item.title }}</strong><p>{{ item.description }}</p></div><b>{{ progress?.achievements.includes(key) ? '✓' : '—' }}</b></div></div></div>
