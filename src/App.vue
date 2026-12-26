@@ -192,7 +192,7 @@ onMounted(async () => {
             <div class="controls-card">
               <span>УПРАВЛЕНИЕ</span>
               <div><kbd>A</kbd><kbd>D</kbd><p>Движение</p></div>
-              <div><kbd>SPACE</kbd><p>Прыжок</p></div>
+              <div><kbd>W</kbd> или <kbd>SPACE</kbd><p>Прыжок</p></div>
               <div><kbd>P</kbd><p>Пауза</p></div>
             </div>
           </div>
@@ -218,7 +218,7 @@ onMounted(async () => {
             <button class="jump-button" aria-label="Прыжок" @pointerdown.prevent="virtualInput('jump', true)" @pointerup="virtualInput('jump', false)" @pointercancel="virtualInput('jump', false)" @pointerleave="virtualInput('jump', false)">ПРЫЖОК</button>
           </div>
         </div>
-        <div class="below-game"><span><kbd>A</kbd> <kbd>D</kbd> движение · <kbd>SPACE</kbd> прыжок · <kbd>P</kbd> пауза · <kbd>M</kbd> звук</span><span>Canvas / Phaser · {{ snapshot.fps || "—" }} FPS</span></div>
+        <div class="below-game"><span><kbd>A</kbd> <kbd>D</kbd> движение · <kbd>W</kbd> или <kbd>SPACE</kbd> прыжок · <kbd>P</kbd> пауза · <kbd>M</kbd> звук</span><span>Canvas / Phaser · {{ snapshot.fps || "—" }} FPS</span></div>
       </section>
 
       <section v-if="view === 'leaderboard'" class="content-page">
