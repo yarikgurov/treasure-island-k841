@@ -1,0 +1,37 @@
+{
+  "name": "treasure-island-game",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 7100",
+    "lint": "eslint src tests vite.config.ts",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "postman": "newman run postman/treasure-island.postman_collection.json -e postman/local.postman_environment.json --reporters cli,json --reporter-json-export postman/newman-report.json"
+  },
+  "dependencies": {
+    "phaser": "^3.90.0",
+    "vue": "^3.5.17",
+    "vue-router": "^4.5.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.29.0",
+    "@playwright/test": "^1.53.0",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "@vue/tsconfig": "^0.7.0",
+    "chrome-launcher": "^1.2.3",
+    "eslint": "^9.29.0",
+    "eslint-plugin-vue": "^10.2.0",
+    "lighthouse": "^13.9.1",
+    "newman": "^6.2.1",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.34.1",
+    "vite": "^6.3.5",
+    "vitest": "^5.1.2",
+    "vue-eslint-parser": "^10.2.0",
+    "vue-tsc": "^3.4.4"
+  }
+}

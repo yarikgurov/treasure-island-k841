@@ -1,0 +1,12 @@
+node_modules
+dist
+.git
+.env
+*.db
+.pytest_cache
+.ruff_cache
+__pycache__
+docs/evidence
+postman/newman-report.json
+test-results
+playwright-report
