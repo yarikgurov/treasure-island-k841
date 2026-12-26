@@ -204,3 +204,11 @@ tr:nth-child(1) .rank { background: var(--gold); border-color: var(--gold); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+
+@media (min-width: 901px) {
+  main { padding-block: 18px; }
+  .game-section { width: min(100%, max(830px, calc((100vh - 154px) * 16 / 9))); }
+  .title-card h1 { font-size: clamp(42px, min(5.1vw,8vh), 78px); }
+  .title-copy { font-size: clamp(12px,1.8vh,16px); }
+  .below-game { margin-top: 8px; }
+}
