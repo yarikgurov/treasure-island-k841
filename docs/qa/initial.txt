@@ -1,0 +1,13 @@
+BUG-02 state: playing
+  x  1 [chromium] › tests\e2e\issues.spec.ts:31:1 › BUG-02 Ввод пробела в форме (3.4s)
+BUG-03 state: playing
+  x  2 [chromium] › tests\e2e\issues.spec.ts:40:1 › BUG-03 Пауза при переходе в рекорды (1.9s)
+BUG-04 bottom: 836.59375 viewport: 768
+  x  3 [chromium] › tests\e2e\issues.spec.ts:47:1 › BUG-04 Поле целиком на ноутбуке (2.0s)
+BUG-05 overflow: 59.4375
+  x  4 [chromium] › tests\e2e\issues.spec.ts:52:1 › BUG-05 Кнопки финала на узком экране (2.7s)
+BUG-06 PUT: [ 400 ] score: 0
+  x  5 [chromium] › tests\e2e\issues.spec.ts:60:1 › BUG-06 Гостевая победа и новый профиль (5.6s)
+BUG-07 x,y,lives: 1033 690 2
+  x  6 [chromium] › tests\e2e\issues.spec.ts:72:1 › BUG-07 Падение во второй бухте (7.1s)
+  6 failed
