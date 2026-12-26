@@ -6,13 +6,15 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "vue-tsc --noEmit && vite build",
-    "preview": "vite preview --host 0.0.0.0 --port 7100",
+    "preview": "vite preview",
     "lint": "eslint src tests vite.config.ts",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
     "postman": "newman run postman/treasure-island.postman_collection.json -e postman/local.postman_environment.json --reporters cli,json --reporter-json-export postman/newman-report.json"
   },
   "dependencies": {
+    "@fontsource/russo-one": "^6.0.0",
+    "@fontsource/ubuntu": "^6.0.0",
     "phaser": "^3.90.0",
     "vue": "^3.5.17",
     "vue-router": "^4.5.1"

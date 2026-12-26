@@ -1,115 +1,57 @@
-# Остров сокровищ: Погоня за золотом
+# Остров сокровищ • Погоня за золотом
 
-Учебный браузерный 2D-платформер по мотивам советского мультфильма «Остров сокровищ» с клиент-серверной архитектурой.
+Учебное веб-приложение группы К841 по ПМ.05. Цель работы — проверить полный игровой цикл, авторизацию, сессии и сохранение результатов. Три уровня по мотивам «Острова сокровищ». Клиент Vue 3, TypeScript, Phaser 3. Сервер FastAPI и SQLAlchemy. Локально используется SQLite, в задаче CI api — одноразовая PostgreSQL 16.
 
-## План разработки
+## Запуск в Windows
 
-1. FastAPI: пользователи, JWT, серверные сессии, прогресс, достижения, лидерборд, Swagger.
-2. Vue 3 + Phaser: три уровня, аркадная физика, враги, монеты, состояния игры, звук и адаптивный интерфейс.
-3. Тестирование: unit/API/security/data-integrity/cross-browser, Postman, Lighthouse и реестр реально исправленных дефектов.
-4. Сдача: исходный код, Docker Compose, GitHub Actions, DOCX-отчёт по ГОСТ, Postman-коллекция.
+Установите Python 3.12 или 3.13 и Node.js 22.21+ с npm. Распакуйте проект в доступную для записи папку и откройте start.cmd. Первый запуск скачивает пакеты. Нужны свободные порты 7100 и 8000. Дождитесь сообщения о готовности обоих сервисов. Откройте http://127.0.0.1:7100/ в Chrome или Firefox. Для остановки нажмите Ctrl+C. База local-preview.db останется на компьютере. Файл .env для обычного запуска создавать не нужно.
 
-## Структура
+Эквивалентные команды в PowerShell из корня проекта
 
-```text
-.
-├── backend/                 # FastAPI, SQLAlchemy, JWT, pytest
-│   ├── app/
-│   │   ├── routers/         # auth, progress, leaderboard
-│   │   ├── config.py        # настройки окружения
-│   │   ├── database.py      # подключение и создание схемы
-│   │   ├── models.py        # users, sessions, progress
-│   │   ├── schemas.py       # Pydantic-контракты
-│   │   ├── security.py      # Argon2/bcrypt, JWT, refresh rotation
-│   │   └── main.py          # приложение и Swagger
-│   └── tests/
-├── src/
-│   ├── api/                 # REST-клиент и восстановление сессии
-│   ├── components/          # игровой canvas и элементы UI
-│   ├── game/                # Phaser-сцена и чистая игровая логика
-│   └── App.vue              # меню, профиль, лидерборд
-├── tests/                   # Vitest и браузерные проверки
-├── docs/                    # тестовая документация и протоколы
-├── postman/                 # коллекция, окружение и Newman-отчёт
-├── .github/workflows/ci.yml # lint, tests, build
-├── docker-compose.yml       # frontend + backend + PostgreSQL
-└── Dockerfile               # production-сборка
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements-dev.txt
+$env:PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
+npm.cmd ci
+npm.cmd run dev
 ```
 
-## Быстрый локальный запуск для разработки
+В Linux или macOS активируйте venv командой `source .venv/bin/activate`, используйте `python -m pip install -r backend/requirements-dev.txt`, затем `npm ci` и `npm run dev`. Альтернативная конфигурация Docker Compose требует собственных секретов в .env по .env.example. Она не нужна для демонстрации.
 
-Требуются Node.js 20+ и Python 3.12+.
+## Правила
 
-```bash
-python -m pip install -r backend/requirements-dev.txt
-npm ci
-npm run dev
-```
-
-Откройте `http://localhost:7100`. Команда запускает Vue и FastAPI; без внешних переменных для локального предпросмотра используется SQLite. Production-профиль использует PostgreSQL.
-
-Swagger: `http://localhost:8000/docs`.
-
-## Запуск с PostgreSQL через Docker Compose
-
-```bash
-copy .env.example .env
-docker compose up --build
-```
-
-Откройте `http://localhost:7100`. Этот профиль не проверен в текущей среде, поскольку Docker здесь недоступен.
-
-## Управление
-
-- `A` / `D` или `←` / `→` — движение;
-- `W`, `↑` или `Space` — прыжок;
-- `P` или `Esc` — пауза;
-- `M` — включить/выключить звук;
-- на мобильном устройстве — экранные кнопки.
-
-Цель — пройти три уровня, собирать монеты, избегать врагов и добраться до сундука. Прыжок сверху на врага нейтрализует его; столкновение сбоку отнимает жизнь. После трёх потерянных жизней игра заканчивается.
-
-## API
-
-- `POST /api/auth/register`
-- `POST /api/auth/login`
-- `POST /api/auth/refresh`
-- `POST /api/auth/logout`
-- `GET /api/me`
-- `DELETE /api/me`
-- `GET /api/progress`
-- `PUT /api/progress`
-- `GET /api/progress/{user_id}` — проверка владельца
-- `GET /api/leaderboard`
-
-Прогресс синхронизируется после уровня и завершения забега. При конфликте двух вкладок применяется optimistic locking (`version`), а клиент объединяет максимальные значения и достижения. Оффлайн-изменения помещаются в очередь и отправляются после восстановления соединения.
+Стрелки или A и D перемещают героя. Зажмите ↑, W или пробел для высокого прыжка. P или Esc ставит игру на паузу, M переключает звук. На узком экране используйте кнопки под игрой. Монета даёт 100 очков, прыжок на врага сверху — 250, сундук — 500 плюс 100 за каждую оставшуюся жизнь. На старте три жизни. Столкновение сбоку или падение в воду снимает жизнь. Цель — добраться до третьего сундука. Прогресс хранит открытый уровень, достижения и лучший счёт, а не координату героя.
 
 ## Проверки
 
-```bash
+В отдельном терминале активируйте окружение (`.venv\Scripts\activate.bat` в cmd). Для npm в PowerShell можно использовать npm.cmd. Быстрые проверки работают без запущенных серверов.
+
+```sh
+python -m ruff check backend
+python -m pytest backend/tests -vs
 npm run lint
 npm run test:unit
 npm run build
-python -m ruff check backend
-python -m pytest backend/tests -q
 ```
 
-При запущенных серверах:
+Не указывайте рабочую БД в TEST_DATABASE_URL. Фикстура пересоздаёт таблицы в тестовой базе. По умолчанию pytest использует SQLite в памяти.
 
-```bash
+Дальнейшие команды выполняются при работающем npm run dev на отдельной учебной базе. Тесты создают временных игроков. При первом запуске скачайте браузеры.
+
+```sh
 npx playwright install chromium firefox
 npm run test:e2e
 npm run postman
-node scripts/lighthouse.mjs
 python scripts/measure_api.py
+node scripts/walk.mjs
 ```
 
-Postman-коллекция: `postman/treasure-island.postman_collection.json`. Результаты: `postman/newman-report.json`, `docs/evidence/`. Полный план тестирования и реестр дефектов: `docs/TESTING.md`, `docs/DEFECTS.md`.
+Проверка walk запускает Chromium и проходит уровни с клавиатуры. Маршрут зависит от частоты кадров. В основной серии E2E для изоляции переходов используются также отладочные события только в режиме разработки. Для Lighthouse после сборки выполните `npm run preview -- --host 127.0.0.1 --port 7110`, а в другом окне — `node scripts/lighthouse.mjs`.
 
-GitHub Actions (`.github/workflows/ci.yml`) запускается на push/PR в `main`: backend с PostgreSQL 16, frontend lint/unit/build, Newman и Chromium E2E. Удалённый прогон не выполнялся при подготовке локального проекта.
+## Артефакты и границы
 
-## Безопасность и ограничения
+- Интерактивная документация доступна по http://127.0.0.1:8000/docs. Спецификация в docs/openapi.json, импортируемая коллекция и окружение в postman/.
+- В docs/qa находятся результаты и протокол до исправлений. В docs/evidence — снимки двух браузеров. Отчёт Newman в JSON с телами ответов содержит тестовые токены и не публикуется.
+- В .github/workflows/ci.yml описаны проверки push и pull request в main. Веб-сборка публикуется как артефакт запуска.
+- Локальные ключи предназначены для разработки. Приложение не рассчитано на публичное соревнование. Клиент хранит токены в localStorage. Сервер проверяет границы и версию сохранения, но не воспроизводит игровой забег.
 
-Пароли хранятся только в bcrypt-хэше. Refresh-токены хранятся как HMAC-SHA256, ротируются и привязываются к активной серверной сессии. SQL-запросы параметризуются SQLAlchemy, Vue экранирует пользовательский текст по умолчанию. Сервер ограничивает значения и скачки прогресса.
-
-Это учебный MVP, а не защищённая экономика соревновательной игры: клиентская игровая логика принципиально может быть изменённой. Для настоящих соревнований требуется серверная проверка игровых событий или replay-верификация.

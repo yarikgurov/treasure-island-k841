@@ -18,8 +18,8 @@ export function createGame(parent: HTMLElement, callbacks: GameCallbacks): GameH
     width: 1280,
     height: 720,
     backgroundColor: '#102c3c',
-    pixelArt: true,
-    antialias: false,
+    pixelArt: false,
+    antialias: true,
     roundPixels: true,
     physics: {
       default: 'arcade',
@@ -49,6 +49,9 @@ export function createGame(parent: HTMLElement, callbacks: GameCallbacks): GameH
   };
   window.__gameProbe = () => handle.getSnapshot();
   if (import.meta.env.DEV) window.__gameTest = { finishLevel: () => scene.testFinishLevel(), damage: () => scene.testDamage() };
-  window.__GAME_READY__ = true;
+  game.events.once('island-ready', () => {
+    window.__GAME_READY__ = true;
+    parent.dispatchEvent(new Event('ready'));
+  });
   return handle;
 }

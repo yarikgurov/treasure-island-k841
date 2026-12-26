@@ -1,0 +1,5 @@
+
+> treasure-island-game@1.0.0 lint
+> eslint src tests vite.config.ts
+
+All checks passed!

@@ -1,0 +1,13 @@
+
+> treasure-island-game@1.0.0 test:unit
+> vitest run
+
+
+ RUN  v5.1.2 .
+
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  21:05:03
+   Duration  870ms (import 41%, worker 23%, tests 18%, transform 17%, environment 1%)
+

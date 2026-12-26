@@ -1,0 +1,58 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.13, pytest-8.4.0, pluggy-1.7.0 -- ..\env\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: .
+plugins: anyio-4.16.0
+collecting ... collected 39 items
+
+backend/tests/test_api.py::test_health PASSED
+backend/tests/test_api.py::test_register_creates_profile_and_hashes_password PASSED
+backend/tests/test_api.py::test_register_duplicate_returns_409 PASSED
+backend/tests/test_api.py::test_register_boundary_username_and_short_password PASSED
+backend/tests/test_api.py::test_login_success_and_wrong_password PASSED
+backend/tests/test_api.py::test_protected_route_requires_token PASSED
+backend/tests/test_api.py::test_access_token_with_altered_payload_is_rejected PASSED
+backend/tests/test_api.py::test_access_token_with_wrong_signature_is_rejected PASSED
+backend/tests/test_api.py::test_algorithm_none_token_is_rejected PASSED
+backend/tests/test_api.py::test_me_returns_current_user PASSED
+backend/tests/test_api.py::test_initial_progress PASSED
+backend/tests/test_api.py::test_progress_save_and_restore PASSED
+backend/tests/test_api.py::test_progress_negative_score_and_wrong_types_return_422 PASSED
+backend/tests/test_api.py::test_progress_rejects_level_skip_and_score_cheat PASSED
+backend/tests/test_api.py::test_unknown_achievement_returns_422 PASSED
+backend/tests/test_api.py::test_optimistic_lock_detects_two_tab_conflict PASSED
+backend/tests/test_api.py::test_idor_returns_403 PASSED
+backend/tests/test_api.py::test_missing_user_progress_returns_404 PASSED
+backend/tests/test_api.py::test_refresh_rotates_and_old_token_is_rejected PASSED
+backend/tests/test_api.py::test_logout_revokes_session_and_refresh PASSED
+backend/tests/test_api.py::test_leaderboard_orders_scores PASSED
+backend/tests/test_api.py::test_xss_payload_is_not_executed_and_is_escaped_by_contract PASSED
+backend/tests/test_api.py::test_sql_injection_login_fails_without_authentication PASSED
+backend/tests/test_api.py::test_delete_account_revokes_access PASSED
+backend/tests/test_api.py::test_openapi_documents_required_routes PASSED
+backend/tests/test_api.py::test_unicode_password_over_bcrypt_byte_limit_returns_422 PASSED
+backend/tests/test_practice.py::test_name_edges[2-422] PASSED
+backend/tests/test_practice.py::test_name_edges[3-201] PASSED
+backend/tests/test_practice.py::test_name_edges[24-201] PASSED
+backend/tests/test_practice.py::test_name_edges[25-422] PASSED
+backend/tests/test_practice.py::test_password_edges[aaaaaaa-422] PASSED
+backend/tests/test_practice.py::test_password_edges[aaaaaaaa-201] PASSED
+backend/tests/test_practice.py::test_password_edges[bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb-201] PASSED
+backend/tests/test_practice.py::test_password_edges[ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc-422] PASSED
+backend/tests/test_practice.py::test_password_edges[\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f-201] PASSED
+backend/tests/test_practice.py::test_password_edges[\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f\u044f-422] PASSED
+backend/tests/test_practice.py::test_invalid_requests PASSED
+backend/tests/test_practice.py::test_expired_access_and_refresh PASSED
+backend/tests/test_practice.py::test_database_records DB: bcrypt verified, refresh digest matches, active=True
+DB after PUT, stale PUT and logout: 1250 1250 2 2 ['first_coin'] False
+DB after DELETE users/sessions/progress: [0, 0, 0]
+PASSED
+
+============================== warnings summary ===============================
+..\env\Lib\site-packages\starlette\testclient.py:37
+  ..\env\Lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 39 passed, 1 warning in 28.76s ========================
+

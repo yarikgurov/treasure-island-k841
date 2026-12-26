@@ -1,43 +1,38 @@
 name: CI
-
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
 
 jobs:
-  backend:
+  api:
     runs-on: ubuntu-latest
     services:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_USER: game_user
-          POSTGRES_PASSWORD: ci_password
-          POSTGRES_DB: treasure_test
-        ports:
-          - 5432:5432
+          POSTGRES_PASSWORD: local_ci_only
+          POSTGRES_DB: island_test
+        ports: ['5432:5432']
         options: >-
-          --health-cmd "pg_isready -U game_user -d treasure_test"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 12
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 4s --health-retries 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-          cache: pip
-      - run: python -m pip install -r backend/requirements-dev.txt
-      - run: python -m ruff check backend
+      - run: pip install -r backend/requirements-dev.txt
+      - run: ruff check backend
       - run: python -m pytest backend/tests -q
         env:
-          TEST_DATABASE_URL: postgresql+psycopg://game_user:ci_password@localhost:5432/treasure_test
-          JWT_SECRET: ci-secret-with-at-least-32-characters
-          REFRESH_PEPPER: ci-refresh-pepper-for-tests-only
+          TEST_DATABASE_URL: postgresql+psycopg://postgres:local_ci_only@127.0.0.1:5432/island_test
 
-  frontend:
+  web:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -54,8 +49,9 @@ jobs:
           name: frontend-dist
           path: dist/
 
-  postman:
+  integration:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -64,42 +60,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: python -m pip install -r backend/requirements-dev.txt
-      - run: npm ci
-      - name: Start API
-        run: python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 &
-        env:
-          DATABASE_URL: sqlite:///./ci-postman.db
-          JWT_SECRET: ci-postman-secret-with-32-characters
-          REFRESH_PEPPER: ci-postman-refresh-pepper
-      - run: npx wait-on http://127.0.0.1:8000/api/health
-      - run: npm run postman
-      - uses: actions/upload-artifact@v4
-        with:
-          name: newman-report
-          path: postman/newman-report.json
-
-  browser:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: python -m pip install -r backend/requirements-dev.txt
+          cache: npm
+      - run: pip install -r backend/requirements-dev.txt
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - name: Start application
-        run: npm run dev -- --host 127.0.0.1 --port 7100 &
-      - run: npx wait-on http://127.0.0.1:7100
-      - run: npm run test:e2e -- --project=chromium
+      - name: Run Newman and Chromium with local SQLite
+        run: |
+          npm run dev > /tmp/island.log 2>&1 &
+          trap 'kill $! || true' EXIT
+          curl -fsS --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:7100/
+          curl -fsS --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/api/health
+          npm run postman
+          npm run test:e2e -- --project=chromium
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: playwright-report
+          name: browser-results
           path: |
             docs/evidence/playwright-report.json
-            test-results/
+            docs/evidence/chromium-*.png

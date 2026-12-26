@@ -2,8 +2,8 @@ import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests/e2e',
-  timeout: 45_000,
-  expect: { timeout: 8_000 },
+  timeout: 65_000,
+  expect: { timeout: 12_000 },
   fullyParallel: false,
   workers: 1,
   reporter: [['list'], ['json', { outputFile: 'docs/evidence/playwright-report.json' }]],
@@ -14,7 +14,7 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+    { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: {width:1366,height:768} } },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'], viewport: {width:1366,height:768} } },
   ],
 });

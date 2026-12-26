@@ -24,7 +24,7 @@ type ArcadeSprite = Phaser.Physics.Arcade.Sprite;
 type Keys = { left: Phaser.Input.Keyboard.Key; right: Phaser.Input.Keyboard.Key; jump: Phaser.Input.Keyboard.Key; altLeft: Phaser.Input.Keyboard.Key; altRight: Phaser.Input.Keyboard.Key; altJump: Phaser.Input.Keyboard.Key };
 
 function createTextures(scene: Phaser.Scene): void {
-  if (scene.textures.exists('jim-0')) return;
+  if (scene.textures.exists('pixel')) return;
   const g = scene.add.graphics();
   g.fillStyle(0xffffff, 1).fillRect(0, 0, 2, 2).generateTexture('pixel', 2, 2).clear();
 
@@ -33,17 +33,6 @@ function createTextures(scene: Phaser.Scene): void {
   g.generateTexture('sand', 64, 64).clear();
   g.fillStyle(0x76513c).fillRoundedRect(0, 0, 64, 32, 5).fillStyle(0xc49a55).fillRect(0, 4, 64, 6);
   g.generateTexture('wood', 64, 32).clear();
-
-  for (let frame = 0; frame < 2; frame += 1) {
-    g.fillStyle(0x233044).fillRect(14, 4, 22, 9); // hair
-    g.fillStyle(0xf2bd8d).fillRect(13, 11, 24, 19); // face
-    g.fillStyle(0x172638).fillRect(frame ? 29 : 20, 17, 4, 4); // eye
-    g.fillStyle(0xf1e5c6).fillRect(10, 30, 30, 20); // shirt
-    g.fillStyle(0x315a70).fillRect(10, 35, 30, 5).fillRect(10, 45, 30, 5);
-    g.fillStyle(0x263c55).fillRect(12, 50, 11, 10).fillRect(28, 50, 11, 10);
-    g.fillStyle(0x151d2c).fillRect(frame ? 9 : 12, 59, 14, 5).fillRect(frame ? 28 : 25, 59, 14, 5);
-    g.generateTexture(`jim-${frame}`, 48, 64).clear();
-  }
 
   for (let frame = 0; frame < 2; frame += 1) {
     g.fillStyle(0x9d3c32).fillEllipse(28, 31, 45, 30).fillStyle(0xe26947).fillEllipse(28, 24, 34, 20);
@@ -65,17 +54,6 @@ function createTextures(scene: Phaser.Scene): void {
   g.lineStyle(5, 0xe3b64f).strokeRoundedRect(3, 8, 70, 52, 8).lineBetween(9, 29, 67, 29);
   g.fillStyle(0xffdc64).fillRect(32, 26, 13, 20).fillStyle(0x5b3023).fillCircle(38, 34, 3);
   g.generateTexture('chest', 76, 64).clear();
-
-  g.fillStyle(0xf8edcf, 0.85).fillCircle(28, 28, 22).fillCircle(52, 22, 28).fillCircle(80, 30, 20).fillRect(24, 28, 62, 22);
-  g.generateTexture('cloud', 104, 52).clear();
-
-  g.fillStyle(0x76513c).fillRect(45, 55, 13, 100);
-  g.fillStyle(0x285b46);
-  for (let i = 0; i < 6; i += 1) {
-    const angle = (Math.PI * 2 * i) / 6;
-    g.fillTriangle(50, 48, 50 + Math.cos(angle) * 65, 48 + Math.sin(angle) * 35, 50 + Math.cos(angle + 0.5) * 40, 48 + Math.sin(angle + 0.5) * 24);
-  }
-  g.generateTexture('palm', 120, 155).clear();
 
   g.fillStyle(0xeff5dc).fillCircle(16, 16, 15).fillStyle(0x233044).fillCircle(16, 16, 5);
   g.generateTexture('spark', 32, 32).destroy();
@@ -120,6 +98,12 @@ export class IslandScene extends Phaser.Scene {
     this.virtual = { left: false, right: false, jump: false };
   }
 
+  preload(): void {
+    if (this.textures.exists('bay')) return;
+    this.load.image('bay','/art/bay.webp');
+    for (let n=0; n<4; n++) this.load.svg('jim-'+n, '/art/sailor-'+n+'.svg');
+  }
+
   create(): void {
     createTextures(this);
     this.levelConfig = LEVELS[this.level - 1];
@@ -134,18 +118,15 @@ export class IslandScene extends Phaser.Scene {
     if (this.state === 'playing') this.audio.startMusic(this.level);
     else this.physics.pause();
     this.emitState();
+    this.game.events.emit('island-ready');
     if (this.level === 3) this.add.text(30, 110, 'ПЕЩЕРА КАПИТАНА', { fontFamily: 'monospace', fontSize: '22px', color: '#f4cf67' }).setScrollFactor(0);
   }
 
   private buildBackground(): void {
-    const night = this.level === 3;
-    this.add.circle(1080, 110, 58, night ? 0xe9e2c1 : 0xffdf69, 0.9).setScrollFactor(0.1);
-    for (let x = 200; x < this.levelConfig.width; x += 650) {
-      this.add.image(x, 110 + (x % 3) * 24, 'cloud').setAlpha(night ? 0.18 : 0.65).setScrollFactor(0.2);
-    }
-    this.add.rectangle(0, 610, this.levelConfig.width * 2, 220, night ? 0x142d42 : 0x267f91).setOrigin(0, 0.5).setScrollFactor(0.45);
-    for (let x = 260; x < this.levelConfig.width; x += 540) {
-      this.add.image(x, 555, 'palm').setScale(0.8 + (x % 4) * 0.05).setAlpha(night ? 0.45 : 0.8).setScrollFactor(0.65);
+    this.add.image(0, 0, 'bay').setOrigin(0).setDisplaySize(1440,720).setScrollFactor(0.06);
+    if (this.level > 1) {
+      this.add.rectangle(0,0,1280,720, this.level === 2 ? 0xe66b29 : 0x0b2046,
+        this.level === 2 ? 0.26 : 0.69).setOrigin(0).setScrollFactor(0);
     }
   }
 
@@ -154,15 +135,20 @@ export class IslandScene extends Phaser.Scene {
     for (const platform of this.levelConfig.platforms) {
       const key = platform.height > 40 ? 'sand' : 'wood';
       this.add.tileSprite(platform.x + platform.width / 2, platform.y + platform.height / 2, platform.width, platform.height, key);
-      this.platforms.create(platform.x + platform.width / 2, platform.y + platform.height / 2, 'pixel')
+      const block = this.platforms.create(platform.x + platform.width / 2, platform.y + platform.height / 2, 'pixel')
         .setDisplaySize(platform.width, platform.height).setVisible(false).refreshBody();
+      if (key === 'wood') {
+        // Jump up through a pier, land only on its top edge.
+        const collision = block.body.checkCollision;
+        collision.down = collision.left = collision.right = false;
+      }
     }
     this.player = this.physics.add.sprite(this.levelConfig.spawn.x, this.levelConfig.spawn.y, 'jim-0');
     this.player.setCollideWorldBounds(true).setDragX(1700).setMaxVelocity(380, 1100);
     this.player.body?.setSize(34, 58);
     this.player.setOffset(7, 4);
     this.physics.add.collider(this.player, this.platforms);
-    if (!this.anims.exists('walk')) this.anims.create({ key: 'walk', frames: [{ key: 'jim-0' }, { key: 'jim-1' }], frameRate: 9, repeat: -1 });
+    if (!this.anims.exists('walk')) this.anims.create({ key: 'walk', frames: [0,1,2,3].map(n => ({ key: 'jim-' + n })), frameRate: 9, repeat: -1 });
     if (!this.anims.exists('crab-walk')) this.anims.create({ key: 'crab-walk', frames: [{ key: 'crab-0' }, { key: 'crab-1' }], frameRate: 7, repeat: -1 });
 
     this.coins = this.physics.add.group({ allowGravity: false, immovable: true });
@@ -215,7 +201,10 @@ export class IslandScene extends Phaser.Scene {
     this.player.setFlipX(direction < 0);
     const body = this.player.body as Phaser.Physics.Arcade.Body;
     if (direction && body.blocked.down) this.player.anims.play('walk', true);
-    else this.player.anims.stop();
+    else {
+      this.player.anims.stop();
+      this.player.setTexture(body.blocked.down ? 'jim-0' : 'jim-1');
+    }
     if (canJump(body.blocked.down || body.touching.down, jump, this.jumpConsumed)) {
       this.player.setVelocityY(-680);
       this.jumpConsumed = true;
@@ -391,3 +380,4 @@ export class IslandScene extends Phaser.Scene {
   testDamage(): void { this.invulnerableUntil = 0; this.damage(false); }
   shutdownAudio(): void { this.audio.destroy(); }
 }
+

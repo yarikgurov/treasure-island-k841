@@ -16,3 +16,9 @@ newman/
 docs/evidence/*.png
 !docs/evidence/.gitkeep
 *.log
+
+postman/newman-report.json
+docs/evidence/lighthouse.*
+docs/evidence/playwright-report.json
+*.docx
+*.db-*

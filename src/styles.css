@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Russo+One&family=Ubuntu:wght@400;500;700&display=swap');
 
 :root {
   font-family: 'Ubuntu', system-ui, sans-serif;
@@ -157,7 +156,7 @@ tr:nth-child(1) .rank { background: var(--gold); border-color: var(--gold); }
   .profile-grid { grid-template-columns: 1fr; }
 }
 
-@media (hover: none), (pointer: coarse) {
+@media (hover: none), (pointer: coarse), (max-width: 680px) {
   .mobile-controls { position: absolute; inset: auto 3% 4%; display: flex; justify-content: space-between; align-items: end; pointer-events: none; }
   .mobile-controls button { pointer-events: auto; width: 54px; height: 54px; margin-right: 8px; border: 2px solid #fff7; border-radius: 50%; background: #0b263a88; color: #fff; font-size: 24px; touch-action: none; }
   .mobile-controls .jump-button { width: 74px; height: 74px; margin: 0; border-color: #f2c65b99; background: #b8403288; font-size: 10px; }
@@ -231,3 +230,14 @@ tr:nth-child(1) .rank { background: var(--gold); border-color: var(--gold); }
   .user-chip { max-width: 104px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .toast { pointer-events: none; }
 }
+.game-frame { border-radius: 6px; }
+.state-title .game-canvas { background: url('/art/bay.webp') 70% center / cover; }
+.state-title .game-canvas canvas { visibility: hidden; }
+.title-card h1 { letter-spacing: -.01em; }
+.toast { pointer-events:none; }
+@media (max-width:680px) {
+  .state-title .game-canvas { background-position: 76% center; }
+  .state-title .title-card h1 { font-size: clamp(32px, 9.5vw, 46px); }
+  .state-title .title-card { width: 100%; }
+}
+

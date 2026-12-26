@@ -44,7 +44,7 @@ function onState(next: GameSnapshot): void { Object.assign(snapshot, next); }
 async function onSave(event: SaveEvent): Promise<void> {
   if (!auth.state.user) {
     pendingGuestSave = { ...event, achievements: [...event.achievements] };
-    notify('Забег завершён. Войдите, чтобы сохранить результат на сервере.');
+    notify('Войдите, чтобы сохранить результат на сервере.');
     return;
   }
   try {
@@ -180,7 +180,7 @@ onMounted(async () => {
               <span class="eyebrow">2D ПРИКЛЮЧЕНИЕ · 3 УРОВНЯ</span>
               <h1>ОСТРОВ<br><em>СОКРОВИЩ</em></h1>
               <p class="title-subtitle">Погоня за золотом</p>
-              <p class="title-copy">Пройди путь Джима от пальмового берега до пещеры Флинта. Прыгай на врагов, собирай монеты и не потеряй все жизни.</p>
+              <p class="title-copy">Доберись до сундука на каждом из трёх уровней. Собирай монеты, перепрыгивай проливы и побеждай пиратов прыжком сверху.</p>
               <button class="primary-button start-button" aria-label="НАЧАТЬ ПРИКЛЮЧЕНИЕ" :disabled="!gameReady" @click="start(1)"><span>{{ gameReady ? 'НАЧАТЬ ПРИКЛЮЧЕНИЕ' : 'ЗАГРУЗКА ИГРЫ…' }}</span><b aria-hidden="true">→</b></button>
               <div v-if="unlockedLevel > 1" class="level-select" aria-label="Выбор разблокированного уровня">
                 <span>Начать с уровня:</span>
@@ -206,7 +206,7 @@ onMounted(async () => {
           </div>
 
           <div v-if="snapshot.state === 'victory'" class="game-overlay modal-overlay">
-            <div class="state-card victory-card"><span class="state-icon">★</span><span class="eyebrow">СОКРОВИЩЕ НАЙДЕНО</span><h2>Золото Флинта — ваше!</h2><p>Финальный счёт: <strong>{{ snapshot.score }}</strong>. Результат {{ auth.state.user ? 'сохранён в профиле' : 'можно сохранить после входа' }}.</p><button v-if="!auth.state.user" class="primary-button" @click="openAuth('login')">Войти и сохранить</button><button class="primary-button" @click="game?.restart()">Сыграть ещё раз</button><button class="secondary-button" @click="showLeaderboard">Таблица лидеров</button></div>
+            <div class="state-card victory-card"><span class="state-icon">★</span><span class="eyebrow">СОКРОВИЩЕ НАЙДЕНО</span><h2>Золото Флинта — ваше!</h2><p>Финальный счёт: <strong>{{ snapshot.score }}</strong>. Результат {{ auth.state.user ? 'можно проверить в профиле' : 'можно сохранить после входа' }}.</p><button v-if="!auth.state.user" class="primary-button" @click="openAuth('login')">Войти и сохранить</button><button class="primary-button" @click="game?.restart()">Сыграть ещё раз</button><button class="secondary-button" @click="showLeaderboard">Таблица лидеров</button></div>
           </div>
 
           <div v-if="snapshot.state === 'gameOver'" class="game-overlay modal-overlay">
@@ -218,7 +218,7 @@ onMounted(async () => {
             <button class="jump-button" aria-label="Прыжок" @pointerdown.prevent="virtualInput('jump', true)" @pointerup="virtualInput('jump', false)" @pointercancel="virtualInput('jump', false)" @pointerleave="virtualInput('jump', false)">ПРЫЖОК</button>
           </div>
         </div>
-        <div class="below-game"><span><kbd>A</kbd> <kbd>D</kbd> движение · <kbd>SPACE</kbd> прыжок · <kbd>P</kbd> пауза · <kbd>M</kbd> звук</span><span>Canvas / Phaser · {{ snapshot.fps || 60 }} FPS</span></div>
+        <div class="below-game"><span><kbd>A</kbd> <kbd>D</kbd> движение · <kbd>SPACE</kbd> прыжок · <kbd>P</kbd> пауза · <kbd>M</kbd> звук</span><span>Canvas / Phaser · {{ snapshot.fps || "—" }} FPS</span></div>
       </section>
 
       <section v-if="view === 'leaderboard'" class="content-page">

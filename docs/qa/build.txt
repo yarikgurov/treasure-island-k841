@@ -1,0 +1,29 @@
+
+> treasure-island-game@1.0.0 build
+> vue-tsc --noEmit && vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 32 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                               1.13 kB │ gzip:   0.69 kB
+dist/assets/russo-one-cyrillic-400-normal-RG7kXXP2.woff2      4.20 kB
+dist/assets/russo-one-latin-400-normal-DOqZd7Xx.woff2         7.01 kB
+dist/assets/ubuntu-cyrillic-700-normal-w8eMP3oC.woff2        17.78 kB
+dist/assets/ubuntu-cyrillic-500-normal-sx89Ut6A.woff2        18.28 kB
+dist/assets/ubuntu-cyrillic-400-normal-SjpYKaSX.woff2        20.58 kB
+dist/assets/ubuntu-latin-700-normal-B2SsIOj7.woff2           29.14 kB
+dist/assets/ubuntu-latin-500-normal-Dn-fecyg.woff2           29.76 kB
+dist/assets/ubuntu-latin-400-normal-BH8L7uwq.woff2           34.14 kB
+dist/assets/index-MINYgE4C.css                               17.24 kB │ gzip:   4.69 kB
+dist/assets/createGame-E4MM_gJJ.js                           13.79 kB │ gzip:   5.15 kB
+dist/assets/index-DurOL62j.js                                27.82 kB │ gzip:  10.20 kB
+dist/assets/vue-DQQT4x6R.js                                  71.66 kB │ gzip:  28.14 kB
+dist/assets/phaser-Czz4FBZH.js                            1,481.77 kB │ gzip: 339.84 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 9.92s

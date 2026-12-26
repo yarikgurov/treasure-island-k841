@@ -31,6 +31,9 @@ def request(name, method, path, expected, body=None, auth=False, tests=None, pre
 
 
 items = [
+    request("Wrong method", "GET", "/api/auth/login", 405),
+    request("Required password missing", "POST", "/api/auth/register", 422, {"username":"tester"}),
+    request("Empty refresh", "POST", "/api/auth/refresh", 422, {}),
     request("Health — 200", "GET", "/api/health", 200, tests=["pm.test('Health payload', () => pm.expect(pm.response.json().status).to.eql('ok'));"]),
     request("Register — 201", "POST", "/api/auth/register", 201, {"username": "{{username}}", "password": "{{password}}"}, tests=["const body=pm.response.json(); pm.collectionVariables.set('user_id', body.id); pm.test('User schema', () => { pm.expect(body.username).to.eql(pm.collectionVariables.get('username')); pm.expect(body).to.not.have.property('password_hash'); });"]),
     request("Register duplicate — 409", "POST", "/api/auth/register", 409, {"username": "{{username}}", "password": "{{password}}"}),
@@ -43,6 +46,8 @@ items = [
     request("Me without token — 401", "GET", "/api/me", 401),
     request("Me with altered JWT — 401", "GET", "/api/me", 401, tests=["pm.test('Error detail',()=>pm.expect(pm.response.json()).to.have.property('detail'));"], prerequest=["const token=pm.collectionVariables.get('access_token'); pm.request.headers.upsert({key:'Authorization',value:'Bearer '+token.slice(0,-4)+'aaaa'});"]),
     request("Initial progress — 200", "GET", "/api/progress", 200, auth=True, tests=["const body=pm.response.json(); pm.collectionVariables.set('version',body.version); pm.test('Initial values',()=>{pm.expect(body.current_level).to.eql(1);pm.expect(body.score).to.eql(0);pm.expect(body.achievements).to.be.an('array');});"]),
+    request("Own profile progress","GET","/api/progress/{{user_id}}",200,auth=True,tests=["pm.test('Progress types',()=>{const p=pm.response.json();for(const k of ['version','score','best_score','current_level'])pm.expect(p[k]).to.be.a('number');pm.expect(p.updated_at).to.be.a('string');pm.expect(p.achievements).to.be.an('array')})"]),
+    request("Required version missing", "PUT", "/api/progress", 422, {"current_level":1,"score":0},auth=True),
     request("Level skip — 400", "PUT", "/api/progress", 400, {"current_level": 3, "score": 0, "achievements": [], "expected_version": 1}, auth=True),
     request("Negative score — 422", "PUT", "/api/progress", 422, {"current_level": 1, "score": -1, "achievements": [], "expected_version": 1}, auth=True),
     request("Wrong score type — 422", "PUT", "/api/progress", 422, {"current_level": 1, "score": "100", "achievements": [], "expected_version": 1}, auth=True),

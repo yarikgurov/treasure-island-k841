@@ -1,0 +1,76 @@
+jump 1 611 630
+jump 1 1111 630
+jump 1 1607 520
+jump 1 2122 441
+jump 1 2652 510
+{
+  j: 1,
+  x: 3017,
+  y: 576,
+  lives: 3,
+  score: 1950,
+  state: 'levelComplete'
+}
+{
+  state: 'levelComplete',
+  level: 1,
+  score: 1950,
+  lives: 3,
+  coins: 9,
+  totalCoins: 18,
+  muted: false,
+  fps: 60,
+  playerX: 3017,
+  playerY: 576
+}
+jump 2 458 630
+jump 2 910 630
+jump 2 1280 630
+jump 2 1620 630
+jump 2 1970 630
+jump 2 2485 630
+jump 2 3059 630
+{ j: 2, x: 3083, y: 619, lives: 2, score: 2550, state: 'playing' }
+{
+  j: 2,
+  x: 3326,
+  y: 630,
+  lives: 2,
+  score: 3250,
+  state: 'levelComplete'
+}
+{
+  state: 'levelComplete',
+  level: 2,
+  score: 3250,
+  lives: 2,
+  coins: 6,
+  totalCoins: 22,
+  muted: false,
+  fps: 61,
+  playerX: 3326,
+  playerY: 630
+}
+{ j: 3, x: 399, y: 630, lives: 2, score: 3250, state: 'playing' }
+jump 3 419 630
+jump 3 784 630
+jump 3 1143 630
+jump 3 1464 630
+jump 3 1770 630
+jump 3 2106 630
+jump 3 2650 630
+jump 3 2986 630
+jump 3 3375 630
+{ j: 3, x: 3627, y: 576, lives: 2, score: 4950, state: 'victory' }
+{
+  state: 'victory',
+  level: 3,
+  score: 4950,
+  lives: 2,
+  coins: 10,
+  totalCoins: 27,
+  muted: false,
+  fps: 60,
+  playerX: 3627,
+  playerY: 576
+}

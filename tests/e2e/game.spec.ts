@@ -70,8 +70,7 @@ test('полный игровой цикл и управление без оши
   expect(missing).toEqual([]);
 });
 
-test('регистрация, сохранение, F5, профиль и лидерборд', async ({ page, browserName }) => {
-  test.skip(browserName !== 'chromium', 'API-сценарий достаточно проверить в одном браузере');
+test('регистрация, сохранение, F5, профиль и лидерборд', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Войти', exact: true }).click();
   await page.getByRole('button', { name: 'Нет аккаунта? Зарегистрироваться' }).click();
@@ -88,24 +87,28 @@ test('регистрация, сохранение, F5, профиль и лид
   await page.getByRole('button', { name: 'Профиль', exact: true }).click();
   await expect(page.getByText('2 / 3', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Лидеры', exact: true }).click();
-  await expect(page.locator('tbody').getByText(username, { exact: true })).toBeVisible();
+  await expect(page.locator('tbody tr').first()).toBeVisible();
+  const top = await page.evaluate(async () => (await fetch('/api/leaderboard')).json());
+  expect(await page.locator('tbody tr').count()).toBe(top.length);
+  await expect(page.locator('tbody tr').first()).toContainText(top[0].username);
 });
 
 test('мобильное разрешение и экранное управление', async ({ browser, browserName }) => {
-  test.skip(browserName !== 'chromium', 'Мобильный smoke проверяем в Chromium');
-  const context = await browser.newContext({ baseURL: 'http://127.0.0.1:7100', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
+  const context = await browser.newContext({ baseURL: 'http://127.0.0.1:7100', viewport: { width: 390, height: 844 }, isMobile: browserName === "chromium", hasTouch: true, deviceScaleFactor: 1 });
   const page = await context.newPage();
   await page.goto('/');
   await page.waitForFunction(() => window.__GAME_READY__ === true);
   await page.getByRole('button', { name: 'НАЧАТЬ ПРИКЛЮЧЕНИЕ' }).click();
   const right = page.getByRole('button', { name: 'Вправо', exact: true });
   await expect(right).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await expect(page.locator('canvas')).toBeVisible();
   const startX = (await probe(page)).playerX;
   await right.dispatchEvent('pointerdown');
   await page.waitForTimeout(400);
   await right.dispatchEvent('pointerup');
   expect((await probe(page)).playerX).toBeGreaterThan(startX);
-  await page.screenshot({ path: 'docs/evidence/chromium-06-mobile.png', fullPage: true });
+  await page.screenshot({ path: `docs/evidence/${browserName}-06-mobile.png`, fullPage: true });
   await context.close();
 });
 

@@ -79,3 +79,44 @@ test('BUG-07 Падение во второй бухте',async({page})=>{
   expect(playerX).toBeLessThan(200);
   expect(lives).toBeLessThan(3);
 });
+test('Две вкладки, конфликт, перезапуск браузера и вход',async ({page,context,browserName,playwright})=>{
+  const user='crew_'+Date.now();
+  await page.locator('.outline-button').click();
+  await page.locator('.switch-auth').click();
+  await page.screenshot({path:'docs/evidence/'+browserName+'-register.png'});
+  await page.getByLabel('Имя игрока').fill(user);
+  await page.getByLabel('Пароль').fill('qa-island-2026');
+  await page.locator('.auth-card .primary-button').click();
+  await expect(page.locator('.auth-card')).toHaveCount(0);
+  const tab=await context.newPage();
+  await tab.goto('/');
+  await expect(tab.locator('.user-chip')).toHaveText(user);
+  await start(tab);
+  await start(page); await finish(page);
+  await expect(page.getByText('Прогресс сохранён на сервере')).toBeVisible();
+  const statuses:number[]=[];
+  tab.on('response', r=>{if(r.request().method()==='PUT')statuses.push(r.status());});
+  await finish(tab);
+  await expect(tab.getByText('Прогресс сохранён на сервере')).toBeVisible();
+  expect(statuses).toEqual([409,200]);
+  await tab.getByText('Профиль',{exact:true}).click();
+  await expect(tab.locator('.big-stat strong')).toHaveText('800');
+  await expect(tab.getByText('#3',{exact:true})).toBeVisible();
+  await tab.waitForTimeout(4300);
+  await tab.screenshot({path:'docs/evidence/'+browserName+'-profile.png',fullPage:true});
+  await context.close();
+  const fresh=await playwright[browserName].launch();
+  try{
+    const p=await fresh.newPage();
+    await p.goto('http://127.0.0.1:7100/');
+    await p.locator('.outline-button').click();
+    await p.getByLabel('Имя игрока').fill(user);
+    await p.getByLabel('Пароль').fill('qa-island-2026');
+    await p.locator('.auth-card .primary-button').click();
+    await expect(p.locator('.auth-card')).toHaveCount(0);
+    await p.getByText('Профиль',{exact:true}).click();
+    await expect(p.locator('.big-stat strong')).toHaveText('800');
+    await expect(p.getByText('#3',{exact:true})).toBeVisible();
+    console.log(browserName,'PUT',statuses,'new browser login: 800, v3',fresh.version());
+  } finally {await fresh.close();}
+});

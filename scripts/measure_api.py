@@ -22,27 +22,27 @@ def timed(client: httpx.Client, name: str, method: str, path: str, **kwargs):
 
 
 with httpx.Client(base_url=BASE, timeout=10) as client:
-    register = timed(client, "POST /api/auth/register", "POST", "/api/auth/register", json={"username": username, "password": password})
-    tokens = timed(client, "POST /api/auth/login", "POST", "/api/auth/login", json={"username": username, "password": password}).json()
-    headers = {"Authorization": f"Bearer {tokens['access_token']}"}
-    for _ in range(10):
+    for i in range(11):
+        data = {"username": username + "_" + str(i), "password": password}
+        timed(client, "POST /api/auth/register", "POST", "/api/auth/register", json=data)
+        tokens = timed(client, "POST /api/auth/login", "POST", "/api/auth/login", json=data).json()
+        headers = {"Authorization": f"Bearer {tokens['access_token']}"}
         timed(client, "GET /api/me", "GET", "/api/me", headers=headers)
-        timed(client, "GET /api/progress", "GET", "/api/progress", headers=headers)
+        progress = timed(client, "GET /api/progress", "GET", "/api/progress", headers=headers).json()
+        timed(client, "PUT /api/progress", "PUT", "/api/progress", headers=headers, json={"current_level": 2, "score": 100, "achievements": ["first_coin"], "expected_version": progress["version"]})
         timed(client, "GET /api/leaderboard", "GET", "/api/leaderboard")
-    progress = client.get("/api/progress", headers=headers).json()
-    timed(client, "PUT /api/progress", "PUT", "/api/progress", headers=headers, json={"current_level": 2, "score": 100, "achievements": ["first_coin"], "expected_version": progress["version"]})
-    tokens = timed(client, "POST /api/auth/refresh", "POST", "/api/auth/refresh", json={"refresh_token": tokens["refresh_token"]}).json()
-    timed(client, "POST /api/auth/logout", "POST", "/api/auth/logout", json={"refresh_token": tokens["refresh_token"]})
+        tokens = timed(client, "POST /api/auth/refresh", "POST", "/api/auth/refresh", json={"refresh_token": tokens["refresh_token"]}).json()
+        timed(client, "POST /api/auth/logout", "POST", "/api/auth/logout", json={"refresh_token": tokens["refresh_token"]})
 
 summary = {
     "measured_at": datetime.now(timezone.utc).isoformat(),
     "database": "SQLite local preview",
     "results": {
         name: {
-            "samples_ms": values,
-            "mean_ms": round(statistics.mean(values), 2),
-            "p95_ms": round(sorted(values)[max(0, int(len(values) * 0.95) - 1)], 2),
-            "max_ms": max(values),
+            "single_ms": values[0], "samples_ms": values[1:],
+            "mean_ms": round(statistics.mean(values[1:]), 2),
+            "p95_ms": round(sorted(values[1:])[9], 2),
+            "max_ms": max(values[1:]),
         }
         for name, values in results.items()
     },

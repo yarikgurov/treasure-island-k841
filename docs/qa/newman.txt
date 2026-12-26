@@ -1,0 +1,218 @@
+
+> treasure-island-game@1.0.0 postman
+> newman run postman/treasure-island.postman_collection.json -e postman/local.postman_environment.json --reporters cli,json --reporter-json-export postman/newman-report.json
+
+newman
+
+Остров сокровищ — REST API
+
+→ Wrong method
+  GET http://127.0.0.1:8000/api/auth/login [405 Method Not Allowed, 296B, 65ms]
+  √  HTTP 405
+  √  Content-Type is JSON
+
+→ Required password missing
+  POST http://127.0.0.1:8000/api/auth/register [422 Unprocessable Content, 366B, 10ms]
+  √  HTTP 422
+  √  Content-Type is JSON
+
+→ Empty refresh
+  POST http://127.0.0.1:8000/api/auth/refresh [422 Unprocessable Content, 351B, 9ms]
+  √  HTTP 422
+  √  Content-Type is JSON
+
+→ Health — 200
+  GET http://127.0.0.1:8000/api/health [200 OK, 226B, 6ms]
+  √  HTTP 200
+  √  Content-Type is JSON
+  √  Health payload
+
+→ Register — 201
+  POST http://127.0.0.1:8000/api/auth/register [201 Created, 320B, 483ms]
+  √  HTTP 201
+  √  Content-Type is JSON
+  √  User schema
+
+→ Register duplicate — 409
+  POST http://127.0.0.1:8000/api/auth/register [409 Conflict, 278B, 9ms]
+  √  HTTP 409
+  √  Content-Type is JSON
+
+→ Register short password — 422
+  POST http://127.0.0.1:8000/api/auth/register [422 Unprocessable Content, 410B, 17ms]
+  √  HTTP 422
+  √  Content-Type is JSON
+
+→ Register XSS username — 422
+  POST http://127.0.0.1:8000/api/auth/register [422 Unprocessable Content, 430B, 10ms]
+  √  HTTP 422
+  √  Content-Type is JSON
+
+→ Login — 200 and tokens
+  POST http://127.0.0.1:8000/api/auth/login [200 OK, 881B, 493ms]
+  √  HTTP 200
+  √  Content-Type is JSON
+  √  Token schema
+
+→ Login wrong password — 401
+  POST http://127.0.0.1:8000/api/auth/login [401 Unauthorized, 287B, 479ms]
+  √  HTTP 401
+  √  Content-Type is JSON
+
+→ Login SQL injection — 401
+  POST http://127.0.0.1:8000/api/auth/login [401 Unauthorized, 287B, 11ms]
+  √  HTTP 401
+  √  Content-Type is JSON
+
+→ Me — 200
+  GET http://127.0.0.1:8000/api/me [200 OK, 290B, 13ms]
+  √  HTTP 200
+  √  Content-Type is JSON
+  √  Current user
+
+→ Me without token — 401
+  GET http://127.0.0.1:8000/api/me [401 Unauthorized, 277B, 8ms]
+  √  HTTP 401
+  √  Content-Type is JSON
+
+→ Me with altered JWT — 401
+  GET http://127.0.0.1:8000/api/me [401 Unauthorized, 284B, 10ms]
+  √  HTTP 401
+  √  Content-Type is JSON
+  √  Error detail
+
+→ Initial progress — 200
+  GET http://127.0.0.1:8000/api/progress [200 OK, 328B, 14ms]
+  √  HTTP 200
+  √  Content-Type is JSON
+  √  Initial values
+
+→ Own profile progress
+  GET http://127.0.0.1:8000/api/progress/3 [200 OK, 328B, 11ms]
+  √  HTTP 200
+  √  Content-Type is JSON
+  √  Progress types
+
+→ Required version missing
+  PUT http://127.0.0.1:8000/api/progress [422 Unprocessable Content, 357B, 12ms]
+  √  HTTP 422
+  √  Content-Type is JSON
+
+→ Level skip — 400
+  PUT http://127.0.0.1:8000/api/progress [400 Bad Request, 269B, 15ms]
+  √  HTTP 400
+  √  Content-Type is JSON
+
+→ Negative score — 422
+  PUT http://127.0.0.1:8000/api/progress [422 Unprocessable Content, 373B, 10ms]
+  √  HTTP 422
+  √  Content-Type is JSON
+
+→ Wrong score type — 422
+  PUT http://127.0.0.1:8000/api/progress [422 Unprocessable Content, 340B, 15ms]
+  √  HTTP 422
+  √  Content-Type is JSON
+
+→ Score cheat — 400
+  PUT http://127.0.0.1:8000/api/progress [400 Bad Request, 269B, 15ms]
+  √  HTTP 400
+  √  Content-Type is JSON
+
+→ Valid progress save — 200
+  PUT http://127.0.0.1:8000/api/progress [200 OK, 346B, 35ms]
+  √  HTTP 200
+  √  Content-Type is JSON
+  √  Saved and monotonic record
+
+→ Two-tab stale version — 409
+  PUT http://127.0.0.1:8000/api/progress [409 Conflict, 283B, 12ms]
+  √  HTTP 409
+  √  Content-Type is JSON
+
+→ Other user register — 201
+  POST http://127.0.0.1:8000/api/auth/register [201 Created, 326B, 515ms]
+  √  HTTP 201
+  √  Content-Type is JSON
+
+→ IDOR other progress — 403
+  GET http://127.0.0.1:8000/api/progress/4 [403 Forbidden, 277B, 13ms]
+  √  HTTP 403
+  √  Content-Type is JSON
+
+→ Missing user progress — 404
+  GET http://127.0.0.1:8000/api/progress/99999999 [404 Not Found, 240B, 14ms]
+  √  HTTP 404
+  √  Content-Type is JSON
+
+→ Leaderboard — 200 ordered
+  GET http://127.0.0.1:8000/api/leaderboard [200 OK, 619B, 10ms]
+  √  HTTP 200
+  √  Content-Type is JSON
+  √  Array and entry schema
+  √  Descending scores
+
+→ Refresh rotation — 200
+  POST http://127.0.0.1:8000/api/auth/refresh [200 OK, 881B, 47ms]
+  √  HTTP 200
+  √  Content-Type is JSON
+  √  Refresh token rotated
+
+→ Old refresh token — 401
+  POST http://127.0.0.1:8000/api/auth/refresh [401 Unauthorized, 296B, 26ms]
+  √  HTTP 401
+  √  Content-Type is JSON
+
+→ Login after rotation test — 200
+  POST http://127.0.0.1:8000/api/auth/login [200 OK, 881B, 496ms]
+  √  HTTP 200
+  √  Content-Type is JSON
+
+→ Logout — 200
+  POST http://127.0.0.1:8000/api/auth/logout [200 OK, 259B, 30ms]
+  √  HTTP 200
+  √  Content-Type is JSON
+
+→ Refresh after logout — 401
+  POST http://127.0.0.1:8000/api/auth/refresh [401 Unauthorized, 296B, 9ms]
+  √  HTTP 401
+  √  Content-Type is JSON
+
+→ Access after logout — 401
+  GET http://127.0.0.1:8000/api/me [401 Unauthorized, 255B, 10ms]
+  √  HTTP 401
+  √  Content-Type is JSON
+
+→ Login for deletion — 200
+  POST http://127.0.0.1:8000/api/auth/login [200 OK, 881B, 604ms]
+  √  HTTP 200
+  √  Content-Type is JSON
+
+→ Delete account — 204
+  DELETE http://127.0.0.1:8000/api/me [204 No Content, 167B, 48ms]
+  √  HTTP 204
+
+→ OpenAPI — required routes
+  GET http://127.0.0.1:8000/openapi.json [200 OK, 8.95kB, 16ms]
+  √  HTTP 200
+  √  Content-Type is JSON
+  √  Required routes documented
+
+┌─────────────────────────┬────────────────────┬───────────────────┐
+│                         │           executed │            failed │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│              iterations │                  1 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│                requests │                 36 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│            test-scripts │                 36 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│      prerequest-scripts │                 37 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│              assertions │                 83 │                 0 │
+├─────────────────────────┴────────────────────┴───────────────────┤
+│ total run duration: 6s                                           │
+├──────────────────────────────────────────────────────────────────┤
+│ total data received: 13.88kB (approx)                            │
+├──────────────────────────────────────────────────────────────────┤
+│ average response time: 100ms [min: 6ms, max: 604ms, s.d.: 185ms] │
+└──────────────────────────────────────────────────────────────────┘

@@ -1,0 +1,59 @@
+
+> treasure-island-game@1.0.0 test:e2e
+> playwright test
+
+
+Running 32 tests using 1 worker
+
+(node:26296) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium] › tests\e2e\game.spec.ts:7:1 › полный игровой цикл и управление без ошибок консоли (13.8s)
+  ok  2 [chromium] › tests\e2e\game.spec.ts:73:1 › регистрация, сохранение, F5, профиль и лидерборд (4.3s)
+  ok  3 [chromium] › tests\e2e\game.spec.ts:96:1 › мобильное разрешение и экранное управление (2.4s)
+  ok  4 [chromium] › tests\e2e\game.spec.ts:116:1 › разрешение 1920×1080 не ломает компоновку (3.0s)
+BUG-02 state: title
+  ok  5 [chromium] › tests\e2e\issues.spec.ts:31:1 › BUG-02 Ввод пробела в форме (2.2s)
+BUG-03 state: paused
+  ok  6 [chromium] › tests\e2e\issues.spec.ts:40:1 › BUG-03 Пауза при переходе в рекорды (1.9s)
+BUG-04 bottom: 713.984375 viewport: 768
+  ok  7 [chromium] › tests\e2e\issues.spec.ts:47:1 › BUG-04 Поле целиком на ноутбуке (1.8s)
+BUG-05 overflow: -73.90625
+  ok  8 [chromium] › tests\e2e\issues.spec.ts:52:1 › BUG-05 Кнопки финала на узком экране (2.4s)
+BUG-06 PUT: [ 200, 200 ] score: 2 400
+  ok  9 [chromium] › tests\e2e\issues.spec.ts:60:1 › BUG-06 Гостевая победа и новый профиль (5.3s)
+BUG-07 x,y,lives: 100 630 1
+  ok 10 [chromium] › tests\e2e\issues.spec.ts:72:1 › BUG-07 Падение во второй бухте (6.9s)
+chromium PUT [ 409, 200 ] new browser login: 800, v3 161.0.8219.4
+  ok 11 [chromium] › tests\e2e\issues.spec.ts:82:1 › Две вкладки, конфликт, перезапуск браузера и вход (13.4s)
+  ok 12 [chromium] › tests\e2e\regression.spec.ts:13:1 › результат гостя сохраняется после регистрации (3.2s)
+  ok 13 [chromium] › tests\e2e\regression.spec.ts:23:1 › pointercancel останавливает сенсорное движение (2.4s)
+  ok 14 [chromium] › tests\e2e\regression.spec.ts:39:1 › повреждённая оффлайн-очередь очищается без ошибки (3.3s)
+  ok 15 [chromium] › tests\e2e\regression.spec.ts:54:1 › оффлайн-прогресс не переносится в другой аккаунт (4.5s)
+  ok 16 [chromium] › tests\e2e\regression.spec.ts:65:1 › реальный оффлайн-сбой ставит прогресс в очередь и синхронизирует его (3.5s)
+(node:29912) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 17 [firefox] › tests\e2e\game.spec.ts:7:1 › полный игровой цикл и управление без ошибок консоли (16.5s)
+  ok 18 [firefox] › tests\e2e\game.spec.ts:73:1 › регистрация, сохранение, F5, профиль и лидерборд (6.2s)
+  ok 19 [firefox] › tests\e2e\game.spec.ts:96:1 › мобильное разрешение и экранное управление (3.4s)
+  ok 20 [firefox] › tests\e2e\game.spec.ts:116:1 › разрешение 1920×1080 не ломает компоновку (2.8s)
+BUG-02 state: title
+  ok 21 [firefox] › tests\e2e\issues.spec.ts:31:1 › BUG-02 Ввод пробела в форме (3.8s)
+BUG-03 state: paused
+  ok 22 [firefox] › tests\e2e\issues.spec.ts:40:1 › BUG-03 Пауза при переходе в рекорды (3.4s)
+BUG-04 bottom: 713.9833374023438 viewport: 768
+  ok 23 [firefox] › tests\e2e\issues.spec.ts:47:1 › BUG-04 Поле целиком на ноутбуке (3.2s)
+BUG-05 overflow: -73.39999389648438
+  ok 24 [firefox] › tests\e2e\issues.spec.ts:52:1 › BUG-05 Кнопки финала на узком экране (4.4s)
+BUG-06 PUT: [ 200, 200 ] score: 2 400
+  ok 25 [firefox] › tests\e2e\issues.spec.ts:60:1 › BUG-06 Гостевая победа и новый профиль (8.2s)
+BUG-07 x,y,lives: 100 630 1
+  ok 26 [firefox] › tests\e2e\issues.spec.ts:72:1 › BUG-07 Падение во второй бухте (8.8s)
+firefox PUT [ 409, 200 ] new browser login: 800, v3 162.0.1
+  ok 27 [firefox] › tests\e2e\issues.spec.ts:82:1 › Две вкладки, конфликт, перезапуск браузера и вход (26.7s)
+  ok 28 [firefox] › tests\e2e\regression.spec.ts:13:1 › результат гостя сохраняется после регистрации (8.5s)
+  ok 29 [firefox] › tests\e2e\regression.spec.ts:23:1 › pointercancel останавливает сенсорное движение (6.3s)
+  ok 30 [firefox] › tests\e2e\regression.spec.ts:39:1 › повреждённая оффлайн-очередь очищается без ошибки (8.8s)
+  ok 31 [firefox] › tests\e2e\regression.spec.ts:54:1 › оффлайн-прогресс не переносится в другой аккаунт (9.0s)
+  ok 32 [firefox] › tests\e2e\regression.spec.ts:65:1 › реальный оффлайн-сбой ставит прогресс в очередь и синхронизирует его (7.1s)
+
+  32 passed (3.5m)

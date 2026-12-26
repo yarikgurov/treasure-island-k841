@@ -13,7 +13,7 @@ onMounted(async () => {
   const { createGame } = await import('../game/createGame');
   if (!container.value) return;
   handle = createGame(container.value, props.callbacks);
-  emit('ready', handle);
+  container.value.addEventListener('ready', () => { if (handle) emit('ready', handle); }, {once: true});
 });
 
 onBeforeUnmount(() => handle?.destroy());
