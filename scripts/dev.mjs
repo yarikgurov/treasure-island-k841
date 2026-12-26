@@ -15,7 +15,7 @@ function run(command, commandArgs, options = {}) {
   const child = spawn(command, commandArgs, {
     stdio: 'inherit',
     env,
-    shell: process.platform === 'win32',
+    shell: false,
     ...options,
   });
   children.push(child);
@@ -37,3 +37,4 @@ function stop(code = 0) {
 process.on('SIGINT', () => stop(0));
 process.on('SIGTERM', () => stop(0));
 for (const child of children) child.on('exit', (code) => { if (!stopping && code) stop(code); });
+
