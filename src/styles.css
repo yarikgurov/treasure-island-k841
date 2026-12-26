@@ -212,3 +212,22 @@ tr:nth-child(1) .rank { background: var(--gold); border-color: var(--gold); }
   .title-copy { font-size: clamp(12px,1.8vh,16px); }
   .below-game { margin-top: 8px; }
 }
+
+@media (max-width: 680px) {
+  .game-frame:not(.state-playing) { aspect-ratio: auto; height: max(395px, 60vw); }
+  .game-frame.state-playing { aspect-ratio: auto; height: calc((100vw - 22px) * 9 / 16 + 100px); }
+  .game-canvas { position: absolute; inset: 0; height: auto; }
+  .state-playing .game-canvas { bottom: 96px; }
+  .state-title { background: #102c3c; }
+  .title-card { width: 96%; }
+  .title-overlay { background: linear-gradient(90deg, #041827eb, #102c3c77); padding: 6%; }
+  .title-card h1 { font-size: 37px; }
+  .title-copy { display: block; font-size: 13px; max-width: 300px; }
+  .title-card .eyebrow, .guest-note,.save-note { font-size: 11px; }
+  .state-card { padding: 18px; }
+  .state-card button { min-height: 42px; padding: 9px; font-size: 14px; }
+  .state-icon { display: none; }
+  .mobile-controls { bottom: 3%; }
+  .user-chip { max-width: 104px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .toast { pointer-events: none; }
+}
