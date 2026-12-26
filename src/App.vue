@@ -60,6 +60,7 @@ async function onSave(event: SaveEvent): Promise<void> {
 function onReady(handle: GameHandle): void { game = handle; gameReady.value = true; }
 function start(level = 1): void { view.value = 'game'; game?.start(level); }
 function openAuth(mode: 'login' | 'register'): void {
+  game?.pause();
   authMode.value = mode;
   authError.value = '';
   authOpen.value = true;
@@ -224,7 +225,7 @@ onMounted(async () => {
     </main>
 
     <div v-if="authOpen" class="auth-backdrop" @click.self="authOpen = false">
-      <form class="auth-card" @submit.prevent="submitAuth">
+      <form class="auth-card" @keydown.stop @keyup.stop @submit.prevent="submitAuth">
         <button type="button" class="close-button" aria-label="Закрыть" @click="authOpen = false">×</button>
         <span class="eyebrow">{{ authMode === 'login' ? 'С ВОЗВРАЩЕНИЕМ' : 'НОВЫЙ ЧЛЕН КОМАНДЫ' }}</span>
         <h2>{{ authMode === 'login' ? 'Вход в профиль' : 'Создать аккаунт' }}</h2>
