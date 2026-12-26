@@ -124,7 +124,7 @@ export class IslandScene extends Phaser.Scene {
     createTextures(this);
     this.levelConfig = LEVELS[this.level - 1];
     this.cameras.main.setBackgroundColor(this.levelConfig.sky);
-    this.physics.world.setBounds(0, 0, this.levelConfig.width, 720);
+    this.physics.world.setBounds(0, 0, this.levelConfig.width, 720, true, true, true, false);
     this.buildBackground();
     this.buildLevel();
     this.bindInput();
@@ -232,7 +232,7 @@ export class IslandScene extends Phaser.Scene {
       enemy.setFlipX((enemy.body?.velocity.x ?? 0) < 0);
     }
     if (this.player.y > 745) {
-      this.player.setPosition(this.levelConfig.spawn.x, this.levelConfig.spawn.y);
+      this.player.setPosition(this.levelConfig.spawn.x, this.levelConfig.spawn.y).setVelocity(0, 0);
       this.damage(true);
     }
     if (time - this.lastMetrics > 1000) {
@@ -271,7 +271,7 @@ export class IslandScene extends Phaser.Scene {
 
   private damage(fromFall: boolean): void {
     const now = this.time.now;
-    if (now < this.invulnerableUntil || this.state !== 'playing') return;
+    if ((!fromFall && now < this.invulnerableUntil) || this.state !== 'playing') return;
     this.invulnerableUntil = now + 1400;
     this.lives -= 1;
     this.hitTaken = true;
