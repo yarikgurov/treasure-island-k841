@@ -1,0 +1,5 @@
+INFO:     127.0.0.1:57548 - "GET /api/progress HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:62371 - "GET /api/health HTTP/1.1" 200 OK
+
+Chrome, Swagger UI, 26.12.2026. GET progress без токена — Not authenticated. GET health — ok.
+Проверка интерфейса вручную: меню → Пальмовый берег → пауза → главное меню.
